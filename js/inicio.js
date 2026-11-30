@@ -15,7 +15,7 @@ function renderInicio(){
     const d=avance(i),n=w.retos.length,t=temasDe(i).length;
     return h('a',{cls:'mundo','data-w':colorW(i),href:`guia.html#mundo${i+1}`,onclick:()=>ir(i)},
       h('span',{cls:'mundo-n'},`Mundo ${i+1}`),h('h3',{},w.name),h('p',{},w.lead),
-      h('span',{cls:'mundo-p'},`${t} temas · ${d} de ${n} retos${S.examenes[exKey(i)]?` · Examen: ${S.examenes[exKey(i)].mejor}`:''}`),
+      h('span',{cls:'mundo-p'},`${t} temas · ${d} de ${n} retos${S.examenes[exKey(i)]?` · Examen: ${S.examenes[exKey(i)].mejor}`:''}${(e=>e&&!e.fin&&e.resp.some(r=>r!==null)?` · Examen a medias: ${e.resp.filter(r=>r!==null).length} de ${e.preguntas.length}`:'')(S.exActual[exKey(i)])}`),
       h('span',{cls:'mini'},h('i',{style:`width:${d/n*100}%`})));
   }));
   document.querySelectorAll('#chests .chest').forEach((c,i)=>c.classList.toggle('open',x>=(i+1)*500));

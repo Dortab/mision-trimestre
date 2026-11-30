@@ -7,8 +7,18 @@ function armarExamen(){
   const banco=EXAMENES[S.world].map((qs,t)=>shuffle(qs).map(q=>({...q,tema:t})));
   const lista=[...banco.map(b=>b[0]),...shuffle(banco.flatMap(b=>b.slice(1)))].slice(0,TAM_EXAMEN);
   const preguntas=shuffle(lista).map(q=>({...q,ops:shuffle(q.o.map((t,n)=>({t,ok:n===0})))}));
-  ex={preguntas,resp:Array(preguntas.length).fill(null),i:0,fin:false,confirmar:false,pausa:false};
+  ex={id:Date.now().toString(36),preguntas,resp:Array(preguntas.length).fill(null),i:0,fin:false,confirmar:false,pausa:false};
   S.exActual[exKey(S.world)]=ex;save();
+}
+/* Examen a medias: cuenta como actividad del día (pinta el calendario) y se ve en la bitácora.
+   Un registro por examen y por día; al terminarlo, el de hoy se reemplaza por el resultado. */
+function avanceExamen(){
+  if(!ex||ex.fin)return;
+  const c=ex.resp.filter(r=>r!==null).length;if(!c)return;
+  const b=bit(),k=diaClave(),id=ex.id||(ex.id=Date.now().toString(36));
+  let e=b.ev.find(x=>x.tipo==='examen_curso'&&x.ex===id&&x.dia===k);
+  if(!e){e={id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),t:Date.now(),dia:k,tipo:'examen_curso',tr:TRIM,w:S.world,ex:id};b.ev.push(e)}
+  e.c=c;e.n=ex.preguntas.length;
 }
 const totalExamen=()=>Math.min(TAM_EXAMEN,EXAMENES[S.world].flat().length);
 const calificacion=(ok,n)=>Math.round(ok/n*100)/10;
@@ -95,7 +105,7 @@ function preguntaExamen(){
     h('article',{cls:'leccion'},
       h('p',{cls:'count'},`Bloque ${Math.floor(ex.i/POR_BLOQUE)+1} de ${Math.ceil(n/POR_BLOQUE)} · Pregunta ${ex.i+1} de ${n} · Contestadas: ${n-falta}`),
       h('p',{cls:'stem',html:q.s}),
-      h('div',{cls:'opts'},q.ops.map((o,k)=>h('button',{cls:'opt'+(soloVer?(o.ok?' good':(ex.resp[ex.i]===k?' bad':'')):(ex.resp[ex.i]===k?' elegida':'')),'aria-pressed':ex.resp[ex.i]===k?'true':'false',...(soloVer?{disabled:''}:{}),html:o.t,onclick:()=>{ex.resp[ex.i]=k;ex.confirmar=false;save();preguntaExamen()}}))),
+      h('div',{cls:'opts'},q.ops.map((o,k)=>h('button',{cls:'opt'+(soloVer?(o.ok?' good':(ex.resp[ex.i]===k?' bad':'')):(ex.resp[ex.i]===k?' elegida':'')),'aria-pressed':ex.resp[ex.i]===k?'true':'false',...(soloVer?{disabled:''}:{}),html:o.t,onclick:()=>{ex.resp[ex.i]=k;ex.confirmar=false;avanceExamen();save();preguntaExamen()}}))),
       soloVer?h('p',{cls:'intro'},'Este bloque ya está calificado. Aquí ves tu respuesta y la correcta.'):null),
     ex.confirmar==='bloque'?h('p',{cls:'fb n',role:'status'},`Te ${faltanBloque===1?'falta 1 pregunta':`faltan ${faltanBloque} preguntas`} de este bloque. Toca «Ver resultado del bloque» otra vez para calificarlo así.`):
     ex.confirmar?h('p',{cls:'fb n',role:'status'},`Te ${falta===1?'falta 1 pregunta':`faltan ${falta} preguntas`} por contestar. Toca «Entregar examen» otra vez para terminar de todos modos.`):'',
@@ -119,6 +129,7 @@ function terminarExamen(){
   const lista=lecciones(),temas=porTema(ex);
   temas.filter(x=>x.ok<x.n).forEach(x=>marcarRefuerzo(temaId(S.world,x.t),{fuente:'examen',ok:x.ok,n:x.n,w:S.world}));
   registrar('examen',{w:S.world,nota:ex.nota,ok,n:ex.preguntas.length,temas:temas.map(x=>({i:x.t,titulo:lista[x.t].t,ok:x.ok,n:x.n}))});
+  if(ex.id){const b=bit(),k=diaClave();b.ev=b.ev.filter(x=>!(x.tipo==='examen_curso'&&x.ex===ex.id&&x.dia===k))}
   delete S.exActual[exKey(S.world)];
   save();resultadoExamen();arriba();
 }

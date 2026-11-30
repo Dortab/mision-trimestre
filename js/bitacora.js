@@ -80,12 +80,13 @@ function renderDetalle(){
     .map(e=>`<b>${mundo(e.w,e.tr)}:</b> ${e.titulo} · ${e.gano?'<span class="ok">superado</span>':'intentado'}${e.veces>1?` (${e.veces} veces)`:''}`);
   const cofres=de('cofre').map(e=>`${e.clase==='constancia'?'Cofre de constancia':'Cofre'} ${e.n}: <b>${e.premio}</b>`);
   const exs=de('examen').map(e=>`<b>${mundo(e.w,e.tr)}:</b> calificación <b>${e.nota}</b> (${e.ok} de ${e.n})${fallados(e)?` · a reforzar: ${fallados(e)}`:''}`);
-  const algo=cofres.length+misiones.length+lecciones.length+temas.length+retos.length+exs.length;
+  const exsCurso=de('examen_curso').map(e=>`<b>${mundo(e.w,e.tr)}:</b> examen sin terminar · ${e.c} de ${e.n} preguntas contestadas`);
+  const algo=cofres.length+misiones.length+lecciones.length+temas.length+retos.length+exs.length+exsCurso.length;
   poner($('detalle'),
     h('p',{cls:'count'},k===hoy?'Hoy':'Día seleccionado'),
     h('h2',{},`${SEMANA[f.getDay()][0].toUpperCase()+SEMANA[f.getDay()].slice(1)} ${f.getDate()} de ${MESES[f.getMonth()]}`),
     h('div',{cls:'bit-dia'},h('div',{},h('b',{},tiempo(s)),h('span',{},'de trabajo')),h('div',{},h('b',{},String(ev.length)),h('span',{},ev.length===1?'actividad':'actividades'))),
-    lista('Misiones de SPARK',misiones),lista('Lecciones estudiadas',lecciones),lista('Temas que marcó como aprendidos',temas),lista('Retos',retos),lista('Exámenes',exs),lista('Cofres abiertos',cofres),
+    lista('Misiones de SPARK',misiones),lista('Lecciones estudiadas',lecciones),lista('Temas que marcó como aprendidos',temas),lista('Retos',retos),lista('Exámenes',[...exs,...exsCurso]),lista('Cofres abiertos',cofres),
     algo?null:h('p',{cls:'intro'},s?'Estuvo en la página, pero no terminó ninguna actividad.':(k===hoy?'Hoy todavía no hay actividad. ¡Una misión de 10 minutos y este día se pinta!':'No hubo actividad este día.')));
 }
 function renderMundos(){

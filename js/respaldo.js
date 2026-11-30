@@ -62,7 +62,7 @@ const zonaEstado=()=>el('p',{cls:'resp-estado',role:'status','aria-live':'polite
 const decir=(zona,t,tipo='')=>{zona.textContent=t;zona.className='resp-estado '+tipo};
 
 /* ---------- Guardar ---------- */
-const estadoG=zonaEstado(),salida=el('div',{cls:'resp-salida'}),avisoG=el('p',{cls:'resp-aviso'}),actualG=el('p');
+const avisoG=el('p',{cls:'resp-aviso'}),actualG=el('p');
 function pintarGuardar(){
   const r=resumen(recolectar()),ultimo=ultimoRespaldo(),dias=ultimo?Math.floor((Date.now()-new Date(ultimo))/864e5):null;
   actualG.replaceChildren('En este dispositivo: ',el('b',{},r.nombre),` · ${r.texto}.`);
@@ -71,19 +71,44 @@ function pintarGuardar(){
     :'Todavía no hay ninguna copia guardada.';
   avisoG.className='resp-aviso'+(necesitaRespaldo()?' urgente':'');
 }
-async function guardarArchivo(){
+/* Cada opción dice antes qué va a pasar y, al terminar, una tarjeta grande dice qué pasó.
+   Nada se manda solo: el archivo o el código quedan donde la familia decida. */
+const resultado=el('div',{cls:'resp-resultado',hidden:'',role:'status','aria-live':'polite'});
+function mostrarResultado(tipo,titulo,...detalle){
+  resultado.className='resp-resultado '+tipo;
+  resultado.replaceChildren(el('p',{cls:'resp-res-titulo'},titulo),...detalle);
+  resultado.hidden=false;
+  resultado.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function crearArchivo(){
   const p=paquete(),r=resumen(p.datos);
-  const nombreArchivo=`SPARK-respaldo-${r.nombre.normalize('NFD').replace(/[^\w]+/g,'-').replace(/^-|-$/g,'')||'tripulante'}-${p.fecha.slice(0,10)}.json`;
-  const archivo=new File([JSON.stringify(p,null,1)],nombreArchivo,{type:'application/json'});
+  const nombre=`SPARK-respaldo-${r.nombre.normalize('NFD').replace(/[^\w]+/g,'-').replace(/^-|-$/g,'')||'tripulante'}-${p.fecha.slice(0,10)}.json`;
+  const texto=JSON.stringify(p,null,1);
+  return {r,nombre,kb:Math.max(1,Math.round(new Blob([texto]).size/1024)),archivo:new File([texto],nombre,{type:'application/json'})};
+}
+const puedeCompartir=(()=>{try{return !!(navigator.canShare&&navigator.canShare({files:[new File(['{}'],'x.json',{type:'application/json'})]}))}catch(e){return false}})();
+
+async function enviarArchivo(){
+  const {r,nombre,archivo}=crearArchivo();
   try{
-    if(navigator.canShare&&navigator.canShare({files:[archivo]})){
-      await navigator.share({files:[archivo],title:'Respaldo de Universo SPARK',text:`Avance de ${r.nombre} en Universo SPARK (${r.texto}).`});
-      marcar();pintarGuardar();decir(estadoG,'Listo: guarden ese archivo en un lugar seguro.','ok');return;
-    }
-  }catch(e){if(e.name==='AbortError')return}
-  const a=el('a',{href:URL.createObjectURL(archivo),download:nombreArchivo});
+    await navigator.share({files:[archivo],title:'Respaldo de Universo SPARK',text:`Respaldo del avance de ${r.nombre} en Universo SPARK (${r.texto}).`});
+    marcar();pintarGuardar();
+    mostrarResultado('ok','✅ Listo, el respaldo se envió.',
+      el('p',{},`Archivo: «${nombre}». Quedó donde lo mandaste (por ejemplo, en tu chat de WhatsApp o en tu correo). Si algún día lo necesitas, ábrelo desde ahí y usa «Recuperar un avance».`));
+  }catch(e){
+    if(e.name==='AbortError')mostrarResultado('neutro','No se envió nada.',el('p',{},'Cerraste el menú de compartir antes de elegir a dónde mandarlo. Tu avance sigue igual en este dispositivo. Puedes intentarlo otra vez o usar otra opción.'));
+    else descargarArchivo();
+  }
+}
+function descargarArchivo(){
+  const {nombre,kb,archivo}=crearArchivo();
+  const a=el('a',{href:URL.createObjectURL(archivo),download:nombre});
   document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
-  marcar();pintarGuardar();decir(estadoG,`Se descargó «${nombreArchivo}». Guárdenlo en un lugar seguro, por ejemplo mándenlo a su WhatsApp o correo.`,'ok');
+  marcar();pintarGuardar();
+  mostrarResultado('ok','✅ Se descargó tu archivo de respaldo.',
+    el('p',{},'Nombre: ',el('b',{},nombre),` (${kb} KB).`),
+    el('p',{},'Lo encuentras en la carpeta ',el('b',{},'Descargas'),' de tu celular o computadora, o tocando el aviso de descarga del navegador.'),
+    el('p',{},'Conviene mandarlo también a tu WhatsApp o correo, por si se pierde el celular.'));
 }
 async function copiarCodigo(){
   const codigo=await aCodigo(paquete());
@@ -91,16 +116,22 @@ async function copiarCodigo(){
   try{await navigator.clipboard.writeText(codigo);copiado=true}catch(e){}
   marcar();pintarGuardar();
   const area=el('textarea',{cls:'resp-codigo',readonly:'',rows:'3','aria-label':'Código de respaldo'});area.value=codigo;
-  salida.replaceChildren(area);
+  mostrarResultado('ok',copiado?'✅ Código copiado.':'Tu código de respaldo está listo.',
+    el('p',{},copiado?'Ahora pégalo en un chat contigo mismo (por ejemplo, en WhatsApp) o en una nota. Es este texto:':'Mantén presionado el texto para copiarlo y pégalo en un chat contigo mismo o en una nota:'),
+    area);
   if(!copiado){area.focus();area.select()}
-  decir(estadoG,copiado?'Código copiado. Péguenlo en un chat con ustedes mismos o en una nota para no perderlo.':'Seleccionen el código y cópienlo. Péguenlo en un chat con ustedes mismos o en una nota.','ok');
 }
+const opcion=(icono,titulo,explica,accion,principal)=>el('div',{cls:'resp-opcion'},
+  el('button',{cls:'btn'+(principal?' main':''),type:'button',onclick:accion},`${icono} ${titulo}`),
+  el('p',{},explica));
 pintarGuardar();
 cajaG.replaceChildren(actualG,avisoG,
-  el('div',{cls:'row resp-botones'},
-    el('button',{cls:'btn main',type:'button',onclick:guardarArchivo},'💾 Guardar archivo de respaldo'),
-    el('button',{cls:'btn',type:'button',onclick:copiarCodigo},'🔑 Copiar código de respaldo')),
-  salida,estadoG);
+  el('p',{cls:'resp-elige'},'Elige cómo guardar la copia. Ninguna opción manda tus datos a SPARK: tú decides dónde queda.'),
+  el('div',{cls:'resp-opciones'},
+    puedeCompartir?opcion('📤','Enviarme el respaldo','Se abre el menú de compartir de tu celular para que te mandes un archivo pequeño por WhatsApp, correo o Drive.',enviarArchivo,true):null,
+    opcion('📥','Descargar archivo',`Se guarda un archivo pequeño (termina en .json) en la carpeta Descargas.`,descargarArchivo,!puedeCompartir),
+    opcion('🔑','Copiar código','Se copia un texto que empieza con «SPARK1.» para que lo pegues en un chat o una nota.',copiarCodigo,false)),
+  resultado);
 
 /* ---------- Recuperar ---------- */
 const estadoR=zonaEstado(),confirmar=el('div',{cls:'resp-confirmar adultos',hidden:''});
@@ -140,9 +171,11 @@ function aplicar(){
 const archivo=el('input',{type:'file',accept:'.json,application/json',cls:'resp-archivo',onchange:e=>{const f=e.target.files[0];if(f)leerArchivo(f);e.target.value=''}});
 const pegar=el('textarea',{cls:'resp-codigo',rows:'3',placeholder:'Peguen aquí el código que empieza con SPARK…','aria-label':'Código de respaldo para recuperar'});
 cajaR.replaceChildren(
-  el('p',{},'¿Ya usaban SPARK en otro celular o computadora? Elijan el archivo de respaldo o peguen el código.'),
-  el('div',{cls:'row'},el('button',{cls:'btn',type:'button',onclick:()=>archivo.click()},'📂 Elegir archivo'),archivo),
-  pegar,
-  el('div',{cls:'row'},el('button',{cls:'btn',type:'button',onclick:()=>leerCodigo(pegar.value)},'Usar este código')),
+  el('p',{},'¿Ya usaban SPARK en otro celular o computadora? Traigan su avance con el archivo o el código de respaldo. ',el('b',{},'No se cambia nada hasta que confirmen.')),
+  el('div',{cls:'resp-opcion'},el('div',{cls:'row'},el('button',{cls:'btn',type:'button',onclick:()=>archivo.click()},'📂 Elegir archivo'),archivo),
+    el('p',{},'Se abren los archivos de tu celular para que elijas el respaldo (termina en .json).')),
+  el('div',{cls:'resp-opcion'},pegar,
+    el('div',{cls:'row'},el('button',{cls:'btn',type:'button',onclick:()=>leerCodigo(pegar.value)},'🔑 Usar este código')),
+    el('p',{},'Pega el texto que empieza con «SPARK1.» y toca el botón.')),
   confirmar,estadoR);
 })();

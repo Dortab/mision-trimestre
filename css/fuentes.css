@@ -1,0 +1,7 @@
+/* Fuentes guardadas dentro de la app (licencia SIL Open Font License, ver /fuentes).
+   Ya no se pide nada a Google Fonts: funciona sin internet y no comparte la IP del visitante. */
+@font-face{font-family:'Lexend';font-style:normal;font-weight:400;font-display:swap;src:url(../fuentes/lexend-400.woff) format('woff')}
+@font-face{font-family:'Lexend';font-style:normal;font-weight:600;font-display:swap;src:url(../fuentes/lexend-600.woff) format('woff')}
+@font-face{font-family:'Lexend';font-style:normal;font-weight:700;font-display:swap;src:url(../fuentes/lexend-700.woff) format('woff')}
+@font-face{font-family:'Lilita One';font-style:normal;font-weight:400;font-display:swap;src:url(../fuentes/lilita-one.woff) format('woff')}
+@font-face{font-family:'Noto Sans Egyptian Hieroglyphs';font-style:normal;font-weight:400;font-display:swap;src:url(../fuentes/noto-jeroglificos.woff) format('woff')}

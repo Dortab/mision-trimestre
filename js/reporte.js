@@ -86,6 +86,8 @@ function render(){
           const f=(e.temas||[]).filter(x=>x.ok<x.n).map(x=>x.titulo).join(', ');
           return h('tr',{},h('td',{},corta(e.dia)),h('td',{},materia(e.w)),h('td',{},h('b',{},String(e.nota))),h('td',{},`${e.ok} de ${e.n}`),h('td',{},c),h('td',{},e.temas?(f||'Ninguno'):'—'))}))):
         h('p',{},'No presentó exámenes en este periodo.'),
+      (()=>{const l=WORLDS.map((w,i)=>{const e=S.exActual[exKey(i)];const c=e&&!e.fin?e.resp.filter(r=>r!==null).length:0;return c?`${materia(i)} (${c} de ${e.preguntas.length} contestadas)`:null}).filter(Boolean);
+        return l.length?h('p',{},h('b',{},'Exámenes sin terminar: '),l.join(' · '),'.'):null})(),
       anteriores.length?h('p',{cls:'intro'},`Exámenes anteriores a la bitácora: ${anteriores.map(x=>`${materia(x.w)} (mejor calificación ${x.g.mejor})`).join(' · ')}.`):null),
 
     h('section',{cls:'rep-sec'},h('h2',{},'4. Temas por reforzar'),h('p',{cls:'intro'},'Situación actual, del más débil al menos débil, con la evidencia de dónde salió cada uno.'),
@@ -102,7 +104,7 @@ function render(){
 
     h('footer',{cls:'rep-pie'},
       h('p',{},h('b',{},'Cómo leer este reporte. '),'«Demostrado»: sacó 4 o 5 de 5 en la misión del tema. «Por reforzar»: menos de 4 de 5 en su misión, o errores en ese tema en un examen de práctica (cada tema tiene 1 o 2 preguntas por examen, así que es una alerta, no un diagnóstico). «Solo autoevaluación»: marcó que lo entiende, pero todavía no lo demuestra en una misión. El tiempo cuenta solo mientras la página está en uso.'),
-      h('p',{},'Práctica en casa con Universo SPARK. No sustituye la evaluación de la escuela.')));
+      h('p',{},'Práctica en casa con Universo SPARK (universospark.com). No sustituye la evaluación de la escuela. Dudas o comentarios: hola@universospark.com')));
   return {d,periodo,sug};
 }
 function resumen(){
@@ -116,7 +118,7 @@ function resumen(){
     `Temas demostrados: ${tot('dem')} de ${tot('total')}. Por reforzar: ${tot('ref')}.`,
     ex?`Exámenes de práctica: ${ex}.`:'Sin exámenes en el periodo.',
     sug.length?`Para la próxima semana: ${sug.map(x=>`${x.titulo} (${materia(x.w)})`).join('; ')}.`:'',
-    'Práctica en casa con Universo SPARK; no sustituye la evaluación de la escuela.'
+    'Práctica en casa con Universo SPARK (universospark.com); no sustituye la evaluación de la escuela.'
   ].filter(Boolean).join('\n');
 }
 $('periodo').onchange=render;

@@ -40,7 +40,7 @@ const KEY=GRADO?claveGrado(GRADO):null;
 const PEQUES=GRADO>0&&GRADO<=2;
 if(PEQUES)document.documentElement.classList.add('peques');
 /* La tipografía de jeroglíficos solo la usa 6.º; los demás grados no la descargan. */
-if(GRADO===6){const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Noto+Sans+Egyptian+Hieroglyphs&display=swap';document.head.append(l)}
+/* La fuente de jeroglíficos (6.º) está en css/fuentes.css y solo se descarga si una página la usa. */
 /* Nombre para hablarle: el que escribió o «tripulante». */
 const nombreTripulante=()=>(PERFIL.nombre||'').trim()||'tripulante';
 const tieneNombre=()=>!!(PERFIL.nombre||'').trim();
@@ -86,7 +86,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:')
 /* Diagnóstico de velocidad: abre cualquier página con ?diag al final de la dirección.
    Aparece aunque la página no termine de cargar y se actualiza solo durante 30 s.
    Queda activo en todas las páginas hasta cerrar la pestaña; ?nodiag lo apaga. */
-const VERSION_APP='2.2.0';
+const VERSION_APP='2.3.0';
 (function(){
   try{
     if(/[?&]nodiag/.test(location.search))sessionStorage.removeItem('spark-diag');

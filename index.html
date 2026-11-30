@@ -6,11 +6,9 @@
 <title>Universo SPARK · 10 minutos al día para aprender</title>
 <meta name="description" content="Universo SPARK: un ratito de estudio al día para niñas y niños de primaria, con lecciones cortas, retos y exámenes de práctica.">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Las tipografías cargan sin detener la página: mientras llegan se usa la letra del sistema. -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=Lilita+One&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=Lilita+One&display=swap"></noscript>
+<link rel="preload" href="fuentes/lexend-400.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="fuentes/lilita-one.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="css/fuentes.css">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#17203A">
 <link rel="icon" href="imagenes/icono-192.png" type="image/png">
@@ -60,6 +58,13 @@
       <p><b>Qué es.</b> Universo SPARK ayuda a formar el hábito de estudiar 10 minutos al día. Cada misión repasa un tema con tarjetas cortas y 5 preguntas, y cada mundo tiene un examen de práctica. Los temas siguen el plan de estudios de primaria.</p>
       <p><b>Privacidad.</b> No pedimos correo ni cuenta. El nombre y el avance se guardan solo en este dispositivo y no se envían a ningún servidor. Si borran los datos del navegador, el avance se pierde; por eso en «Respaldo de avance» (el botón 💾) pueden guardar una copia en un archivo o un código y recuperarla en otro dispositivo.</p>
       <p><b>Para docentes.</b> Pueden recomendarla como repaso en casa. Desde la bitácora, cada familia puede imprimir o enviar un reporte con los temas trabajados, las misiones y las calificaciones de los exámenes de práctica.</p>
+      <p><b>Contacto.</b> ¿Dudas, ideas o encontraste un error en alguna lección? Escríbenos a <a href="mailto:hola@universospark.com">hola@universospark.com</a>. Leemos todos los mensajes.</p>
+      <p class="redes"><b>Síguenos.</b> Novedades, videos y retos en <b>@universospark</b>:
+        <a href="https://www.instagram.com/universospark" target="_blank" rel="noopener">Instagram</a> ·
+        <a href="https://www.facebook.com/universospark" target="_blank" rel="noopener">Facebook</a> ·
+        <a href="https://www.tiktok.com/@universospark" target="_blank" rel="noopener">TikTok</a> ·
+        <a href="https://www.youtube.com/@universospark" target="_blank" rel="noopener">YouTube</a>.
+        Las redes sociales son para mayores de 13 años: mejor véanlas juntos.</p>
       <p><b>Aviso.</b> Es un apoyo independiente para practicar en casa. No es material oficial de la SEP ni sustituye la evaluación de la escuela.</p>
     </div>
   </section>
@@ -67,7 +72,7 @@
 
 <footer class="foot wrap">
   <span>© 2025–2026 Universo SPARK · Versión 2.0. Todos los derechos reservados.</span>
-  <span>Hecho en México</span>
+  <span><a href="mailto:hola@universospark.com">hola@universospark.com</a> · @universospark · Hecho en México</span>
 </footer>
 
 <script src="js/grados.js"></script>
