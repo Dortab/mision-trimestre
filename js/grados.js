@@ -80,13 +80,52 @@ function necesitaRespaldo(){
 /* El navegador avisa muy pronto que SPARK se puede instalar; lo guardamos para que js/instalar.js muestre el botón aunque cargue después. */
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.avisoInstalar=e;dispatchEvent(new Event('spark-instalable'))});
 /* Guarda una copia de la app en el celular para que abra rápido y funcione sin señal (ver sw.js). */
-if('serviceWorker' in navigator&&location.protocol==='https:')
-  addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+/* La primera vez descarga la app completa (los 6 grados) y avisa cuando ya funciona sin internet. */
+let estadoSinInternet='—';
+if('serviceWorker' in navigator&&location.protocol==='https:'){
+  const sw=navigator.serviceWorker,habiaCopia=!!sw.controller,MARCA_OFFLINE='universo-spark-sin-internet';
+  /* Si se publicó una versión nueva y el niño todavía no toca nada, recargamos para que la vea ya.
+     Si ya está trabajando, no lo interrumpimos: la verá la próxima vez que abra SPARK. */
+  let tocado=false;['pointerdown','keydown'].forEach(t=>addEventListener(t,()=>{tocado=true},{once:true,capture:true}));
+  sw.addEventListener('controllerchange',()=>{
+    try{if(!habiaCopia||tocado||sessionStorage.getItem('spark-recarga'))return;sessionStorage.setItem('spark-recarga','1')}catch(e){return}
+    location.reload();
+  });
+  let aviso=null;
+  const avisar=(txt,quitar)=>{
+    if(!aviso){aviso=document.createElement('div');aviso.className='toast aviso-offline';aviso.setAttribute('role','status');document.body.append(aviso)}
+    aviso.textContent=txt;
+    if(quitar)setTimeout(()=>{aviso&&aviso.remove();aviso=null},quitar);
+  };
+  const yaAvisado=()=>{try{return !!localStorage.getItem(MARCA_OFFLINE)}catch(e){return true}};
+  function preguntar(reg){
+    if(!reg.active)return;
+    const canal=new MessageChannel();
+    canal.port1.onmessage=({data:d})=>{
+      estadoSinInternet=`${d.guardados}/${d.total} archivos guardados`;
+      if(d.guardados>=d.total){
+        if(aviso||!yaAvisado()){
+          try{localStorage.setItem(MARCA_OFFLINE,new Date().toISOString())}catch(e){}
+          avisar('✅ SPARK listo para usar sin internet',6000);
+          if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+        }
+      }else if(!yaAvisado()){
+        if(d.fin)aviso&&aviso.remove(),aviso=null;   /* sin señal a medias: lo intentamos en la siguiente visita */
+        else avisar(`⏳ Guardando SPARK para usar sin internet… ${Math.round(100*d.guardados/d.total)}%`);
+      }
+    };
+    reg.active.postMessage({tipo:'estado'},[canal.port2]);
+  }
+  addEventListener('load',()=>{
+    sw.register('sw.js').catch(()=>{});
+    sw.ready.then(reg=>{preguntar(reg);if(!yaAvisado())setTimeout(()=>preguntar(reg),4000)}).catch(()=>{});
+  });
+}
 
 /* Diagnóstico de velocidad: abre cualquier página con ?diag al final de la dirección.
    Aparece aunque la página no termine de cargar y se actualiza solo durante 30 s.
    Queda activo en todas las páginas hasta cerrar la pestaña; ?nodiag lo apaga. */
-const VERSION_APP='2.3.0';
+const VERSION_APP='2.4.0';
 (function(){
   try{
     if(/[?&]nodiag/.test(location.search))sessionStorage.removeItem('spark-diag');
@@ -107,6 +146,7 @@ const VERSION_APP='2.3.0';
       `SPARK ${VERSION_APP} · ${location.pathname.split('/').pop()||'index.html'} · ${new Date().toLocaleTimeString('es-MX')}`,
       `Navegador: ${navigator.userAgent.replace(/^Mozilla\/5\.0 /,'').slice(0,90)}`,
       `Red: ${c.effectiveType||'?'} · ${c.downlink?c.downlink+' Mbps':'?'} · RTT ${c.rtt?c.rtt+' ms':'?'} · copia activa: ${sw}`,
+      `Sin internet: ${estadoSinInternet}`,
       `Servidor: DNS ${ms(n.domainLookupEnd-n.domainLookupStart)} · conexión ${ms(n.connectEnd-n.connectStart)} · primera respuesta ${ms(n.responseStart-n.requestStart)} · HTML completo ${ms(n.responseEnd)}`,
       `Primera pintura ${ms(fcp)} · página lista ${ms(n.domContentLoadedEventEnd)} · todo cargado ${n.loadEventEnd?ms(n.loadEventEnd):'todavía no ('+Math.round((Date.now()-t0)/1000)+' s)'}`,
       `Contenido de SPARK en pantalla: ${document.querySelector('.mundo,.st,.tarjeta,.leccion,#grados .mundo')?'sí':'no'} · errores: ${errores.length?errores.join(' | '):'ninguno'}`,
