@@ -125,7 +125,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
 /* Diagnóstico de velocidad: abre cualquier página con ?diag al final de la dirección.
    Aparece aunque la página no termine de cargar y se actualiza solo durante 30 s.
    Queda activo en todas las páginas hasta cerrar la pestaña; ?nodiag lo apaga. */
-const VERSION_APP='2.4.0';
+const VERSION_APP='2.5.0';
 (function(){
   try{
     if(/[?&]nodiag/.test(location.search))sessionStorage.removeItem('spark-diag');

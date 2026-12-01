@@ -1,0 +1,21 @@
+Universo SPARK
+Copyright (c) 2025-2026 MEXIA, nombre comercial de Diego Ortab Martínez.
+Todos los derechos reservados.
+
+Este repositorio y todo su contenido (código fuente, lecciones, ejercicios,
+exámenes, textos, diseño, imágenes, el personaje SPARK y los nombres
+"Universo SPARK" y "SPARK, el guardián del conocimiento") son propiedad
+exclusiva de MEXIA.
+
+No se concede ninguna licencia de uso, copia, modificación, distribución,
+publicación, sublicencia o venta, total o parcial, ni para entrenar sistemas
+de inteligencia artificial, sin autorización previa y por escrito de MEXIA.
+
+El uso de la aplicación publicada en https://universospark.com se rige por sus
+Términos de uso (terminos.html) y su Aviso de privacidad (privacidad.html).
+
+Componentes de terceros:
+- Tipografías Lexend, Lilita One y Noto Sans Egyptian Hieroglyphs, usadas bajo
+  la SIL Open Font License 1.1. Sus licencias están en la carpeta fuentes/.
+
+Contacto: hola@universospark.com

@@ -564,3 +564,11 @@ a.btn:not(.main):not(.plain){color:var(--ink)}
 .guia-icono{display:inline-flex;vertical-align:middle;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;background:var(--soft);color:#0a66d8;margin:0 2px}
 .guia-nota{font-size:14px;color:var(--muted);margin:0}
 .guia-ios .btn.main{justify-self:stretch;padding:12px;font-size:18px}
+
+/* Aviso de privacidad y términos de uso */
+.legal .seccion{max-width:72ch;padding-block:10px}
+.legal .seccion>h2{font-size:clamp(20px,3vw,24px)}
+.legal p,.legal li{line-height:1.6}
+.legal ul{margin:0;padding-left:1.3em;display:grid;gap:6px}
+.legal-fecha{color:var(--muted);font-size:14px}
+.legal-pie{color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:14px}
