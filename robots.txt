@@ -1,0 +1,11 @@
+# Universo SPARK
+# Las pantallas internas de la app solo funcionan con un grado elegido; no hace falta indexarlas.
+User-agent: *
+Disallow: /base.html
+Disallow: /mision.html
+Disallow: /guia.html
+Disallow: /bitacora.html
+Disallow: /reporte.html
+Disallow: /respaldo.html
+
+Sitemap: https://universospark.com/sitemap.xml
