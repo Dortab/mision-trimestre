@@ -572,3 +572,26 @@ a.btn:not(.main):not(.plain){color:var(--ink)}
 .legal ul{margin:0;padding-left:1.3em;display:grid;gap:6px}
 .legal-fecha{color:var(--muted);font-size:14px}
 .legal-pie{color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:14px}
+
+/* Bienvenida con la voz de SPARK */
+.bienvenida{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:#0B0F20;padding:16px;animation:bv-in .35s ease-out}
+.bienvenida.saliendo{animation:bv-out .35s ease-in forwards}
+@keyframes bv-in{from{opacity:0}to{opacity:1}}
+@keyframes bv-out{to{opacity:0}}
+.bv-in{width:min(420px,100%);display:grid;justify-items:center;gap:14px;text-align:center}
+.bv-foto{position:relative;width:min(300px,62vw,46vh);aspect-ratio:560/832;border-radius:28px;overflow:hidden;
+  box-shadow:0 0 0 3px var(--gold),0 18px 50px rgba(0,0,0,.5);animation:bv-flota 3.2s ease-in-out infinite}
+.bv-foto img{width:100%;height:100%;display:block;object-fit:cover}
+@keyframes bv-flota{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.bv-ojo{position:absolute;top:16.6%;width:15%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(circle,rgba(120,240,255,.9) 0,rgba(60,220,255,.35) 45%,rgba(60,220,255,0) 70%);opacity:0;transition:opacity .12s;mix-blend-mode:screen}
+.bienvenida.habla .bv-ojo{opacity:1;animation:bv-brillo .32s ease-in-out infinite alternate}
+@keyframes bv-brillo{from{transform:translate(-50%,-50%) scale(.85)}to{transform:translate(-50%,-50%) scale(1.15)}}
+.bv-sub{min-height:3.2em;margin:0;color:#fff;font-family:'Lilita One',var(--font,sans-serif);font-size:clamp(22px,5.4vw,30px);line-height:1.2;letter-spacing:.02em;text-wrap:balance}
+.bv-sub.entra{animation:bv-sub .3s ease-out}
+@keyframes bv-sub{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.bv-play{font-size:20px;padding:14px 26px;--c:var(--gold);--on:var(--goldink)}
+.bienvenida:not(.sonando) .bv-sub{min-height:0}
+.bv-saltar{background:none;border:0;color:#C9D1EA;font-size:16px;text-decoration:underline;padding:8px 14px;cursor:pointer}
+.bv-volver{margin:6px 0 0}
+@media (prefers-reduced-motion:reduce){.bv-foto,.bienvenida.habla .bv-ojo{animation:none}.bienvenida,.bienvenida.saliendo,.bv-sub.entra{animation:none}}

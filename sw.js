@@ -4,7 +4,7 @@
    la versión más nueva de lo que se abrió para la siguiente vez.
    Cada versión publicada cambia CACHE: el celular descarga la copia nueva completa y borra la anterior.
    Si algo falla aquí dentro, la petición sigue su camino normal: este archivo nunca debe impedir que la página cargue. */
-const CACHE='spark-2.5.0';
+const CACHE='spark-2.6.0';
 const GRADOS={
   1:['trimestre1','trimestre2','trimestre3'],2:['trimestre1','trimestre2','trimestre3'],3:['trimestre1','trimestre2','trimestre3'],
   4:['trimestre1','trimestre2','trimestre3'],5:['trimestre1','trimestre2','trimestre3'],
@@ -12,8 +12,8 @@ const GRADOS={
 const ARCHIVOS=['./','index.html','base.html','guia.html','mision.html','bitacora.html','reporte.html','respaldo.html','privacidad.html','terminos.html','manifest.webmanifest',
   'css/estilos.css','css/fuentes.css',
   ...['lexend-400','lexend-600','lexend-700','lilita-one','noto-jeroglificos'].map(f=>`fuentes/${f}.woff`),
-  'imagenes/spark_saludo.jpeg','imagenes/icono-180.png','imagenes/icono-192.png','imagenes/icono-512.png','imagenes/icono-mascara-512.png',
-  ...['grados','comun','trimestre','voz','entrada','inicio','ayuda','juegos','examen','guia','sesion','bitacora','reporte','instalar','respaldo'].map(f=>`js/${f}.js`),
+  'imagenes/spark_saludo.jpeg','imagenes/spark_medio.jpg','audio/bienvenida.mp3','imagenes/icono-180.png','imagenes/icono-192.png','imagenes/icono-512.png','imagenes/icono-mascara-512.png',
+  ...['grados','comun','trimestre','voz','entrada','inicio','ayuda','juegos','examen','guia','sesion','bitacora','reporte','instalar','respaldo','bienvenida'].map(f=>`js/${f}.js`),
   ...Object.entries(GRADOS).flatMap(([g,l])=>l.map(a=>`grados/${g}/${a}.js`))];
 
 /* Guarda un archivo con dos intentos. Devuelve true si quedó guardado. */
