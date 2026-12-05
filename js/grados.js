@@ -89,6 +89,7 @@ window.sparkContar=(nombre,intento=0)=>{
   }catch(e){}
 };
 addEventListener('appinstalled',()=>window.sparkContar('instalada'));
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('[data-opinion]');if(a)window.sparkContar('opinion-'+a.dataset.opinion);});
 
 /* La primera vez descarga la app completa (los 6 grados) y avisa cuando ya funciona sin internet. */
 let estadoSinInternet='—';
@@ -136,7 +137,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
 /* Diagnóstico de velocidad: abre cualquier página con ?diag al final de la dirección.
    Aparece aunque la página no termine de cargar y se actualiza solo durante 30 s.
    Queda activo en todas las páginas hasta cerrar la pestaña; ?nodiag lo apaga. */
-const VERSION_APP='2.7.0';
+const VERSION_APP='2.7.1';
 (function(){
   try{
     if(/[?&]nodiag/.test(location.search))sessionStorage.removeItem('spark-diag');
