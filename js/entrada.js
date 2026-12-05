@@ -8,7 +8,7 @@ input.value=perfil.nombre||'';
 input.addEventListener('input',()=>{perfil.nombre=limpiar(input.value);guardarPerfil(perfil)});
 input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();document.querySelector('.grados a.mundo')?.focus()}});
 
-const entrar=g=>{perfil.nombre=limpiar(input.value);perfil.grado=g;guardarPerfil(perfil)};
+const entrar=g=>{perfil.nombre=limpiar(input.value);perfil.grado=g;guardarPerfil(perfil);window.sparkContar&&window.sparkContar('grado-'+g)};
 
 /* Quien ya eligió grado ve un atajo para seguir donde se quedó. */
 const previo=GRADOS[perfil.grado]&&GRADOS[perfil.grado].activo?+perfil.grado:0;

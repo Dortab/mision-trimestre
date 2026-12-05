@@ -4,7 +4,7 @@
    la versión más nueva de lo que se abrió para la siguiente vez.
    Cada versión publicada cambia CACHE: el celular descarga la copia nueva completa y borra la anterior.
    Si algo falla aquí dentro, la petición sigue su camino normal: este archivo nunca debe impedir que la página cargue. */
-const CACHE='spark-2.6.0';
+const CACHE='spark-2.7.0';
 const GRADOS={
   1:['trimestre1','trimestre2','trimestre3'],2:['trimestre1','trimestre2','trimestre3'],3:['trimestre1','trimestre2','trimestre3'],
   4:['trimestre1','trimestre2','trimestre3'],5:['trimestre1','trimestre2','trimestre3'],

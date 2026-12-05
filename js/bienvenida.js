@@ -45,6 +45,7 @@ function abrir(alTocar){
   };
   play.addEventListener('click',()=>{
     play.hidden=true;caja.classList.add('sonando');
+    window.sparkContar&&window.sparkContar('bienvenida');
     audio.play().then(()=>{raf=requestAnimationFrame(ciclo)}).catch(()=>{
       /* sin audio (modo silencio o error): mostramos los subtítulos con el reloj */
       const t0=performance.now();

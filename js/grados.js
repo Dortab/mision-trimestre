@@ -80,6 +80,16 @@ function necesitaRespaldo(){
 /* El navegador avisa muy pronto que SPARK se puede instalar; lo guardamos para que js/instalar.js muestre el botón aunque cargue después. */
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.avisoInstalar=e;dispatchEvent(new Event('spark-instalable'))});
 /* Guarda una copia de la app en el celular para que abra rápido y funcione sin señal (ver sw.js). */
+/* Conteo anónimo con GoatCounter (sin cookies ni datos personales): solo totales de eventos.
+   Si el script aún no carga o no hay internet, se reintenta un rato y luego se descarta. */
+window.sparkContar=(nombre,intento=0)=>{
+  try{
+    if(window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'evento-'+nombre,title:nombre,event:true});return}
+    if(intento<10)setTimeout(()=>window.sparkContar(nombre,intento+1),1500);
+  }catch(e){}
+};
+addEventListener('appinstalled',()=>window.sparkContar('instalada'));
+
 /* La primera vez descarga la app completa (los 6 grados) y avisa cuando ya funciona sin internet. */
 let estadoSinInternet='—';
 if('serviceWorker' in navigator&&location.protocol==='https:'){
@@ -105,6 +115,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
       estadoSinInternet=`${d.guardados}/${d.total} archivos guardados`;
       if(d.guardados>=d.total){
         if(aviso||!yaAvisado()){
+          if(!yaAvisado())window.sparkContar('listo-sin-internet');   /* una sola vez por dispositivo */
           try{localStorage.setItem(MARCA_OFFLINE,new Date().toISOString())}catch(e){}
           avisar('✅ SPARK listo para usar sin internet',6000);
           if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
@@ -125,7 +136,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
 /* Diagnóstico de velocidad: abre cualquier página con ?diag al final de la dirección.
    Aparece aunque la página no termine de cargar y se actualiza solo durante 30 s.
    Queda activo en todas las páginas hasta cerrar la pestaña; ?nodiag lo apaga. */
-const VERSION_APP='2.6.0';
+const VERSION_APP='2.7.0';
 (function(){
   try{
     if(/[?&]nodiag/.test(location.search))sessionStorage.removeItem('spark-diag');
