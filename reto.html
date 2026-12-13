@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reto de invierno · Universo SPARK</title>
+<link rel="preload" href="fuentes/lexend-400.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="fuentes/lilita-one.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="css/fuentes.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#17203A">
+<link rel="icon" href="imagenes/icono-192.png" type="image/png">
+<link rel="apple-touch-icon" href="imagenes/icono-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SPARK">
+<link rel="stylesheet" href="css/estilos.css">
+<style media="print">@page{size:letter landscape;margin:10mm}</style>
+<script data-goatcounter="https://universospark.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body class="pagina-reto" data-reloj="no">
+<header class="barra">
+  <div class="barra-in wrap">
+    <a class="volver" href="base.html">Mi base</a>
+    <span class="barra-titulo">Reto de invierno</span>
+  </div>
+</header>
+
+<main class="wrap reto-pagina">
+  <section class="reto-head" id="reto-head"></section>
+
+  <section class="seccion">
+    <h2>Mi calendario del reto</h2>
+    <div class="reto-cal" id="reto-cal" role="list" aria-label="Calendario del Reto de invierno"></div>
+    <div class="reto-ley" aria-hidden="true"><span><i class="reto-star on"></i>Estrella encendida</span><span><i class="reto-star"></i>Por encender</span></div>
+    <div class="reto-refri no-imprimir">
+      <p><b>¿Lo pegamos en el refri?</b> Imprime el calendario y que tu peque coloree su estrella cada día. Ayuda mucho a no olvidarse.</p>
+      <button class="btn" type="button" id="btn-refri">Imprimir calendario para el refri</button>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <h2>¿Cómo se juega?</h2>
+    <ol class="pasos reto-pasos">
+      <li><strong>Haz tu misión del día</strong><p>Entra a «Mi misión de hoy»: un tema, unas tarjetas y 5 preguntas en unos 10 minutos.</p></li>
+      <li><strong>Enciende tu estrella</strong><p>Al terminar la misión, la estrella de ese día se enciende sola en este calendario.</p></li>
+      <li><strong>Gana tu diploma</strong><p>Con <span id="reto-meta">15</span> estrellas se abre tu diploma: imprímelo y fírmalo con tu familia o tu maestra o maestro.</p></li>
+    </ol>
+  </section>
+
+  <section class="seccion reto-diploma" id="reto-diploma"></section>
+
+  <div class="cal-refri" id="cal-refri" aria-hidden="true"></div>
+
+  <p class="adultos" id="reto-adultos"><b>Para mamá, papá, tutor o docente:</b> la estrella de un día se enciende si ese día termina al menos una misión o estudia <span id="reto-min">10</span> minutos en SPARK. Los días que ya pasaron no se pueden recuperar después, así que conviene una misión corta cada día. El diploma pide <span id="reto-meta2">15</span> estrellas y no todas, para que un día de fiesta no le quite el premio. Si empiezan después del primer día, la meta se ajusta sola a los días que quedan (unos 7 de cada 10), para que nadie se quede sin diploma por llegar tarde. El calendario se guarda en este dispositivo junto con el resto del avance y entra en el respaldo (botón 💾).</p>
+</main>
+
+<script src="js/grados.js"></script>
+<script>cargar('reto','reto-pagina')</script>
+</body>
+</html>

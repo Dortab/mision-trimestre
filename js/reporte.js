@@ -55,6 +55,20 @@ function sugerencias(d){
   /* Sin temas por reforzar: siguientes temas sin practicar. */
   return d.avance.flatMap(a=>a.sin.map(t=>({...deId(t.id),nuevo:true}))).slice(0,3);
 }
+/* Reto de invierno (js/reto.js): aparece en el reporte desde que empieza el reto hasta que deja de mostrarse en «Mi base». */
+function retoReporte(){
+  if(typeof retoEstado!=='function')return null;
+  const e=retoEstado();
+  return e.fase==='antes'||!retoVisible()?null:e;
+}
+function retoSeccion(){
+  const e=retoReporte();
+  if(!e)return null;
+  return h('section',{cls:'rep-sec'},h('h2',{},`Reto de invierno SPARK (${corta(RETO.inicio)} al ${corta(RETO_FIN)})`),
+    h('p',{},h('b',{},`${e.cumplidos} de ${RETO.dias} días cumplidos`),e.fase==='durante'?` · va en el día ${e.diaN} de ${RETO.dias}`:' · el reto ya terminó',e.diploma?' · su diploma ya se puede imprimir en la página del reto':''),
+    h('p',{cls:'rep-reto-dias'},e.dias.filter(d=>!d.futuro).map(d=>`${corta(d.k)} ${d.ok?'✓':'—'}`).join(' · ')),
+    h('p',{cls:'intro'},`Un día cuenta si ese día terminó al menos una misión o estudió ${RETO.minutos} minutos.`));
+}
 function render(){
   const p=$('periodo').value,d=datos(p);
   const periodo=d.r.desde===d.r.hasta?larga(d.r.hasta):`${larga(d.r.desde)} al ${larga(d.r.hasta)}`;
@@ -102,6 +116,8 @@ function render(){
       h('p',{},sug.length&&!sug[0].nuevo?'En cada tema: leer juntos la lección y después hacer su misión de repaso. Con 4 o 5 aciertos, el tema deja de estar por reforzar.':'Seguir con una misión de 10 minutos al día.'),
       h('p',{cls:'intro'},'Lo que más ayuda: sesiones cortas (10 minutos) casi todos los días, mejor que una sesión larga el fin de semana.')),
 
+    retoSeccion(),
+
     h('footer',{cls:'rep-pie'},
       h('p',{},h('b',{},'Cómo leer este reporte. '),'«Demostrado»: sacó 4 o 5 de 5 en la misión del tema. «Por reforzar»: menos de 4 de 5 en su misión, o errores en ese tema en un examen de práctica (cada tema tiene 1 o 2 preguntas por examen, así que es una alerta, no un diagnóstico). «Solo autoevaluación»: marcó que lo entiende, pero todavía no lo demuestra en una misión. El tiempo cuenta solo mientras la página está en uso.'),
       h('p',{},'Práctica en casa con Universo SPARK (universospark.com). No sustituye la evaluación de la escuela. Dudas o comentarios: hola@universospark.com')));
@@ -118,6 +134,7 @@ function resumen(){
     `Temas demostrados: ${tot('dem')} de ${tot('total')}. Por reforzar: ${tot('ref')}.`,
     ex?`Exámenes de práctica: ${ex}.`:'Sin exámenes en el periodo.',
     sug.length?`Para la próxima semana: ${sug.map(x=>`${x.titulo} (${materia(x.w)})`).join('; ')}.`:'',
+    (e=>e?`Reto de invierno: ${e.cumplidos} de ${RETO.dias} días cumplidos.`:'')(retoReporte()),
     'Práctica en casa con Universo SPARK (universospark.com); no sustituye la evaluación de la escuela.'
   ].filter(Boolean).join('\n');
 }

@@ -595,3 +595,152 @@ a.btn:not(.main):not(.plain){color:var(--ink)}
 .bv-saltar{background:none;border:0;color:#C9D1EA;font-size:16px;text-decoration:underline;padding:8px 14px;cursor:pointer}
 .bv-volver{margin:6px 0 0}
 @media (prefers-reduced-motion:reduce){.bv-foto,.bienvenida.habla .bv-ojo{animation:none}.bienvenida,.bienvenida.saliendo,.bv-sub.entra{animation:none}}
+
+/* Reto de invierno: aviso en «Mi base», cierre de la misión, página reto.html y diploma.
+   Usa los colores de la marca SPARK: azul noche #151B3D, oro #F5B700, naranja #F08A1C y cian #3FE0F0. */
+.reto-aviso{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;background:#151B3D;background-image:radial-gradient(rgba(255,255,255,.28) 1px,transparent 1.6px);background-size:26px 26px;color:#fff;border:2.5px solid var(--line);border-radius:16px;box-shadow:4px 4px 0 var(--line);padding:18px 22px}
+.reto-aviso .eyebrow{color:#F5B700}
+.reto-aviso h2{font-size:clamp(26px,4vw,36px);color:#fff;margin-block:2px 6px}
+.reto-aviso p{color:#DCE2F5;max-width:60ch}
+.reto-aviso .acciones{margin-top:12px}
+.reto-aviso .cta{--c:#F08A1C}
+.reto-aviso .cta-alt{background:#fff;color:#17203A}
+.reto-aviso-robot{width:104px;height:104px;border-radius:50%;border:4px solid #F5B700;object-fit:cover}
+.reto-estrellas{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.reto-est{display:block;width:22px;height:22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.6l-6.4 3.5 1.4-7.1-5.3-5 7.2-.9z' fill='rgba(255,255,255,.18)' stroke='rgba(255,255,255,.55)' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.reto-est.on{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.6l-6.4 3.5 1.4-7.1-5.3-5 7.2-.9z' fill='%23F5B700' stroke='%23B98600' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.reto-est.hoy:not(.on){background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.6l-6.4 3.5 1.4-7.1-5.3-5 7.2-.9z' fill='none' stroke='%233FE0F0' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.reto-prueba{font-size:13px;background:#FFF3C4;color:#17203A!important;border-radius:8px;padding:6px 10px;margin-top:12px}
+.reto-prueba a{color:inherit;font-weight:700}
+.reto-cierre{display:grid;gap:8px;justify-items:center;background:var(--soft);border-radius:12px;padding:14px 16px;width:100%}
+.reto-cierre .reto-estrellas{justify-content:center;margin-top:0}
+.reto-cierre .reto-est{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.6l-6.4 3.5 1.4-7.1-5.3-5 7.2-.9z' fill='none' stroke='%238A93AE' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.reto-cierre .reto-est.on{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.6l-6.4 3.5 1.4-7.1-5.3-5 7.2-.9z' fill='%23F5B700' stroke='%23B98600' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.reto-cierre .reto-est.hoy:not(.on){background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.6l-6.4 3.5 1.4-7.1-5.3-5 7.2-.9z' fill='none' stroke='%233FE0F0' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.reto-cierre .btn{text-decoration:none}
+
+.reto-head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:26px;align-items:center;padding-block:28px 6px}
+.reto-robot{width:clamp(120px,16vw,200px);height:auto;border-radius:50%;border:5px solid var(--gold);box-shadow:4px 4px 0 var(--line)}
+.reto-head h1{font-size:clamp(36px,5.4vw,64px);margin-block:4px 6px}
+.reto-periodo{font-weight:600;color:var(--muted)}
+.reto-tripulante{font-size:18px;margin-top:4px}
+.reto-avance{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;max-width:520px;margin-top:10px}
+.reto-avance span{font-weight:600;white-space:nowrap}
+.reto-avance b{font:400 26px var(--display);font-variant-numeric:tabular-nums}
+.reto-msg{margin-top:8px;font-size:17px;max-width:54ch}
+.reto-head .acciones .cta{--c:#F08A1C}
+.reto-cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.reto-cal-d{text-align:center;font-size:12px;font-weight:700;letter-spacing:.6px;color:#fff;background:#151B3D;border-radius:8px;padding:6px 0}
+.reto-cal-d.finde{background:#F08A1C}
+.reto-dia{position:relative;background:var(--panel);border:2.5px solid var(--line);border-radius:12px;padding:8px;display:grid;gap:4px;justify-items:center;align-content:start;min-width:0;min-height:128px}
+.reto-dia-top{display:flex;justify-content:space-between;align-items:baseline;gap:4px;width:100%;flex-wrap:wrap}
+.reto-fecha{font-size:12px;font-weight:600;color:var(--muted)}
+.reto-fecha b{font:400 24px/1 var(--display);color:var(--ink)}
+.reto-mision{font-size:10px;font-weight:700;letter-spacing:.4px;background:#151B3D;color:#fff;border-radius:99px;padding:1px 7px}
+.reto-festivo{font-size:11px;font-weight:700;color:var(--t5);text-align:center;line-height:1.2}
+.reto-star{display:block;width:52px;height:52px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.6l-6.4 3.5 1.4-7.1-5.3-5 7.2-.9z' fill='none' stroke='%238A93AE' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.reto-star.on,.reto-dia.ok .reto-star{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.6l-6.4 3.5 1.4-7.1-5.3-5 7.2-.9z' fill='%23F5B700' stroke='%23B98600' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.reto-dia.ok{border-color:var(--gold);box-shadow:3px 3px 0 var(--gold)}
+.reto-dia.hoy{outline:3px solid #3FE0F0;outline-offset:2px}
+.reto-dia.futuro{opacity:.6}
+.reto-min{font-size:12px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.reto-dia.ok .reto-min{color:var(--ink)}
+.reto-ley{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted)}
+.reto-ley span{display:flex;align-items:center;gap:6px}
+.reto-ley .reto-star{width:18px;height:18px}
+.reto-pasos{grid-template-columns:repeat(3,minmax(0,1fr))}
+.reto-candado{display:flex;gap:14px;align-items:center;background:var(--soft);border-radius:12px;padding:14px 16px;max-width:75ch}
+.reto-candado-ico{font-size:34px;line-height:1}
+.diploma{background:#151B3D;padding:14px;border-radius:12px;width:100%;max-width:920px;margin-inline:auto;color:#17203A;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.diploma-marco{background:#fff;border:5px solid #F5B700;outline:3px solid #F08A1C;outline-offset:-12px;border-radius:6px;padding:30px 40px 24px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
+.diploma-marca{font-size:13px;font-weight:700;letter-spacing:1.6px;color:#55607C}
+.diploma-medalla img{display:block;width:112px;height:112px;border-radius:50%;border:4px solid #F5B700;object-fit:cover}
+.diploma-guardian{font-size:12px;font-weight:600;color:#55607C}
+.diploma .diploma-titulo{font:400 clamp(44px,7vw,72px)/1 var(--display);color:#151B3D;letter-spacing:4px;margin-top:4px}
+.diploma-txt{font-size:16px;color:#17203A}
+.diploma-nombre{font:400 clamp(30px,5vw,46px)/1.15 var(--display);color:#F08A1C;border-bottom:2px solid #17203A;width:min(75%,480px);box-sizing:border-box;padding:2px 12px;align-self:center}
+.diploma-nombre.vacio{height:58px}
+.diploma-lema{font-weight:700;font-size:18px;color:#151B3D}
+.diploma-cuenta{font-size:16px;color:#17203A}
+.diploma-cuenta b{color:#F08A1C}
+.diploma-firmas{display:flex;justify-content:space-around;gap:32px;width:100%;margin-top:26px}
+.diploma-firmas div{display:grid;gap:4px;justify-items:center;flex:1;max-width:270px}
+.diploma-linea{display:block;width:100%;height:30px;border-bottom:1.5px solid #17203A}
+.diploma-firmas small{font-size:12px;color:#55607C}
+.diploma-pie{font-size:12px;color:#55607C;margin-top:12px}
+@media (max-width:820px){.reto-pasos{grid-template-columns:minmax(0,1fr)}.reto-dia{min-height:104px}.reto-star{width:40px;height:40px}}
+@media (max-width:520px){
+  .reto-aviso,.reto-head{grid-template-columns:minmax(0,1fr);justify-items:start}
+  .reto-aviso-robot{width:72px;height:72px}
+  .reto-cal{gap:4px}
+  .reto-cal-d{font-size:10px;letter-spacing:0}
+  .reto-dia{padding:4px 2px;min-height:86px;border-width:2px;border-radius:9px}
+  .reto-mision{display:none}
+  .reto-fecha{font-size:10px}.reto-fecha b{font-size:18px}
+  .reto-festivo{font-size:9px}
+  .reto-star{width:28px;height:28px}
+  .reto-min{font-size:10px}
+  .diploma{padding:8px}.diploma-marco{padding:22px 14px 18px;outline-offset:-8px}
+  .diploma-firmas{flex-direction:column;align-items:center;gap:10px}
+}
+@media print{
+  body.imprimir-diploma{background:#fff!important}
+  body.imprimir-diploma .barra,body.imprimir-diploma .toast,body.imprimir-diploma main>:not(.reto-diploma),body.imprimir-diploma .reto-diploma>:not(.diploma){display:none!important}
+  body.imprimir-diploma main,body.imprimir-diploma .reto-diploma{padding:0;margin:0;max-width:none}
+  .diploma{max-width:none;break-inside:avoid}
+  .diploma{padding:10px}
+  .diploma-marco{padding:22px 34px 18px;min-height:174mm;justify-content:space-between}
+}
+
+/* ===== Reto de invierno: mejoras de experiencia (v2.8.2) ===== */
+/* Festivos y fechas que no caben en el celular */
+.reto-festivo{overflow-wrap:anywhere;hyphens:manual}
+.reto-fecha{white-space:nowrap}
+@media (max-width:520px){.reto-fecha{font-size:9px}.reto-fecha b{font-size:16px}.reto-festivo{font-size:8.5px;line-height:1.1}}
+
+/* Festejo al encender la estrella del día */
+.reto-cierre.nueva{position:relative;overflow:hidden;border:2.5px solid var(--gold);box-shadow:0 0 0 4px rgba(245,183,0,.18)}
+.reto-festejo{position:relative;width:92px;height:92px;display:grid;place-items:center}
+.reto-festejo .reto-star{width:76px;height:76px;animation:estrella-pop .9s cubic-bezier(.2,1.6,.4,1) both;filter:drop-shadow(0 0 10px rgba(245,183,0,.75))}
+.reto-festejo span{position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px;border-radius:50%;background:#F5B700;opacity:0;animation:chispa-sale .9s .35s ease-out forwards}
+.reto-festejo span:nth-child(odd){background:#F08A1C}
+.reto-festejo .chispa-0{--x:0px;--y:-54px}.reto-festejo .chispa-1{--x:38px;--y:-38px}.reto-festejo .chispa-2{--x:54px;--y:0px}.reto-festejo .chispa-3{--x:38px;--y:38px}
+.reto-festejo .chispa-4{--x:0px;--y:54px}.reto-festejo .chispa-5{--x:-38px;--y:38px}.reto-festejo .chispa-6{--x:-54px;--y:0px}.reto-festejo .chispa-7{--x:-38px;--y:-38px}
+@keyframes estrella-pop{0%{transform:scale(0) rotate(-40deg);opacity:0}60%{transform:scale(1.3) rotate(8deg);opacity:1}100%{transform:scale(1) rotate(0)}}
+@keyframes chispa-sale{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(.4)}}
+@media (prefers-reduced-motion:reduce){.reto-festejo .reto-star,.reto-festejo span{animation:none}.reto-festejo span{display:none}}
+
+/* Botón del calendario para el refri */
+.reto-refri{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;background:var(--soft);border-radius:12px;padding:12px 16px;margin-top:14px}
+.reto-refri p{margin:0;max-width:52ch}
+
+/* Sello de SPARK en el diploma */
+.diploma-sello{display:grid;justify-items:center;gap:4px;flex:0 0 auto!important}
+.diploma-sello img{width:62px;height:62px;border-radius:50%;border:3px solid #F5B700;outline:2px dashed #F08A1C;outline-offset:3px;object-fit:cover;transform:rotate(-8deg)}
+.diploma-firmas{align-items:end}
+
+/* Calendario para el refri: solo existe en papel */
+.cal-refri{display:none}
+@media print{
+  body.imprimir-refri{background:#fff!important}
+  body.imprimir-refri .barra,body.imprimir-refri .toast,body.imprimir-refri main>:not(.cal-refri){display:none!important}
+  body.imprimir-refri main{padding:0;margin:0;max-width:none}
+  body.imprimir-refri .cal-refri{display:block;color:#17203A;-webkit-print-color-adjust:exact;print-color-adjust:exact;border:4px solid #F5B700;border-radius:10px;padding:8mm 8mm 6mm}
+  .cr-head{display:flex;gap:16px;align-items:center}
+  .cr-head img{width:28mm;height:28mm;border-radius:50%;border:3px solid #F5B700;object-fit:cover}
+  .cr-marca{font-size:11px;font-weight:700;letter-spacing:1.6px;color:#55607C;margin:0}
+  .cr-head h2{font:400 34px/1.05 var(--display);color:#151B3D;margin:2px 0}
+  .cr-head p{margin:0;font-size:14px}
+  .cr-nombre{font-size:18px;margin:6mm 0 4mm}
+  .cr-nombre span{display:inline-block;min-width:110mm;border-bottom:1.5px solid #17203A;font:400 22px var(--display);color:#F08A1C;padding:0 6px}
+  .cr-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:2.4mm}
+  .cr-d{text-align:center;font-size:11px;font-weight:700;color:#fff;background:#151B3D;border-radius:5px;padding:3px 0}
+  .cr-dia{border:1.6px solid #17203A;border-radius:8px;height:47mm;padding:2mm;display:grid;grid-template-rows:auto auto 1fr auto;justify-items:center;break-inside:avoid}
+  .cr-fecha{font-size:11px;font-weight:600;color:#55607C;justify-self:start}
+  .cr-fecha b{font:400 20px/1 var(--display);color:#17203A}
+  .cr-fest{font-size:9px;font-weight:700;color:#F08A1C;min-height:11px}
+  .cr-star svg{width:24mm;height:24mm;display:block}
+  .cr-n{font-size:9px;font-weight:700;color:#55607C;letter-spacing:.3px}
+  .cr-inst{font-size:16px;margin:6mm 0 3mm}
+  .cr-pie{font-size:11px;color:#55607C;margin:0;text-align:center}
+}
