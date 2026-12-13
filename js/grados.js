@@ -48,7 +48,10 @@ const tieneNombre=()=>!!(PERFIL.nombre||'').trim();
 /* Carga los datos del grado y luego el motor y la página, en orden.
    Sin grado elegido, regresa a la entrada. */
 function cargar(...pagina){
-  if(!GRADO){location.replace('index.html');return}
+  if(!GRADO){
+    /* Quien abre el reto sin grado (p. ej. desde un enlace en redes) elige su grado y vuelve directo al reto. */
+    if(/reto\.html$/.test(location.pathname))try{sessionStorage.setItem('spark-despues','reto.html')}catch(e){}
+    location.replace('index.html'+location.search);return}
   const lista=[...GRADOS[GRADO].archivos.map(a=>`grados/${GRADO}/${a}.js`),'js/trimestre.js','js/comun.js',...pagina.map(p=>`js/${p}.js`)];
   lista.forEach(src=>{const s=document.createElement('script');s.src=src;s.async=false;document.body.append(s)});
 }
@@ -137,7 +140,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
 /* Diagnóstico de velocidad: abre cualquier página con ?diag al final de la dirección.
    Aparece aunque la página no termine de cargar y se actualiza solo durante 30 s.
    Queda activo en todas las páginas hasta cerrar la pestaña; ?nodiag lo apaga. */
-const VERSION_APP='2.8.2';
+const VERSION_APP='2.8.3';
 (function(){
   try{
     if(/[?&]nodiag/.test(location.search))sessionStorage.removeItem('spark-diag');

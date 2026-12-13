@@ -8,7 +8,9 @@ input.value=perfil.nombre||'';
 input.addEventListener('input',()=>{perfil.nombre=limpiar(input.value);guardarPerfil(perfil)});
 input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();document.querySelector('.grados a.mundo')?.focus()}});
 
-const entrar=g=>{perfil.nombre=limpiar(input.value);perfil.grado=g;guardarPerfil(perfil);window.sparkContar&&window.sparkContar('grado-'+g)};
+/* Si venía del reto, al elegir grado regresa al reto en vez de «Mi base». */
+const destino=()=>{try{return sessionStorage.getItem('spark-despues')==='reto.html'?'reto.html':'base.html'}catch(e){return 'base.html'}};
+const entrar=g=>{try{sessionStorage.removeItem('spark-despues')}catch(e){}perfil.nombre=limpiar(input.value);perfil.grado=g;guardarPerfil(perfil);window.sparkContar&&window.sparkContar('grado-'+g)};
 
 /* Quien ya eligió grado ve un atajo para seguir donde se quedó. */
 const previo=GRADOS[perfil.grado]&&GRADOS[perfil.grado].activo?+perfil.grado:0;
@@ -25,7 +27,7 @@ document.getElementById('grados').replaceChildren(...Object.entries(GRADOS).map(
   const dentro=[el('span',{cls:'mundo-n'},'Primaria'),el('h3',{},g.corto),el('p',{},g.lema),
     el('span',{cls:'estado'},g.activo?(n===previo?'Aquí vas':'Entrar'):'Próximamente')];
   return g.activo
-    ?el('a',{cls:'mundo','data-w':String(i),href:'base.html','aria-label':`Entrar a ${g.nombre}`,onclick:()=>entrar(n)},...dentro)
+    ?el('a',{cls:'mundo','data-w':String(i),href:destino(),'aria-label':`Entrar a ${g.nombre}`,onclick:e=>{e.currentTarget.href=destino();entrar(n)}},...dentro)
     :el('div',{cls:'mundo proximo','data-w':String(i),'aria-disabled':'true','aria-label':`${g.nombre}: próximamente`},...dentro);
 }));
 })();

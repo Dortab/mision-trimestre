@@ -744,3 +744,9 @@ a.btn:not(.main):not(.plain){color:var(--ink)}
   .cr-inst{font-size:16px;margin:6mm 0 3mm}
   .cr-pie{font-size:11px;color:#55607C;margin:0;text-align:center}
 }
+
+/* Aviso del reto en la portada (v2.8.3) */
+.reto-portada{border-color:#F5B700;box-shadow:3px 3px 0 #F08A1C;background:#FFF8E1}
+.reto-portada b{font-size:17px;color:var(--ink)}
+.reto-portada p{color:var(--ink)!important}
+.reto-portada .cta{display:inline-block}
